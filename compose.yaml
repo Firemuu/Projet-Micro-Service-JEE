@@ -1,0 +1,56 @@
+x-common-service: &common-service
+  build: .
+  depends_on:
+    - zookeeper
+
+x-common-environment: &common-environment
+  SERVER_PORT: "8080"
+  PHILOSOPHER_MEMBERS: "1=http://philosopher-1:8080,2=http://philosopher-2:8080,3=http://philosopher-3:8080,4=http://philosopher-4:8080,5=http://philosopher-5:8080"
+  PROTOCOL_MODE: "${PROTOCOL_MODE:-token}"
+  ZOOKEEPER_CONNECT: "zookeeper:2181"
+
+services:
+  zookeeper:
+    image: zookeeper:3.9.4
+    ports:
+      - "2181:2181"
+
+  philosopher-1:
+    <<: *common-service
+    environment:
+      <<: *common-environment
+      PHILOSOPHER_ID: "1"
+    ports:
+      - "8081:8080"
+
+  philosopher-2:
+    <<: *common-service
+    environment:
+      <<: *common-environment
+      PHILOSOPHER_ID: "2"
+    ports:
+      - "8082:8080"
+
+  philosopher-3:
+    <<: *common-service
+    environment:
+      <<: *common-environment
+      PHILOSOPHER_ID: "3"
+    ports:
+      - "8083:8080"
+
+  philosopher-4:
+    <<: *common-service
+    environment:
+      <<: *common-environment
+      PHILOSOPHER_ID: "4"
+    ports:
+      - "8084:8080"
+
+  philosopher-5:
+    <<: *common-service
+    environment:
+      <<: *common-environment
+      PHILOSOPHER_ID: "5"
+    ports:
+      - "8085:8080"

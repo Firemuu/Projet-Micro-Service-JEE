@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
     <head>
         <meta charset="UTF-8"/>
-        <title>Philosophes gâtés</title>
+        <title>Philosophes distribués</title>
         <style>
             body { font-family: Arial, sans-serif; margin: 2rem; background: #f7f7f7; }
             h1 { color: #1d3557; }
@@ -11,7 +11,8 @@
         </style>
     </head>
     <body>
-        <h1>Tableau de bord des philosophes gâtés</h1>
+        <h1>Traces du microservice philosophe</h1>
+        <p>API : <code>/api/status</code>, <code>/api/eat</code>, <code>/api/traces</code></p>
         <ul>
             <li th:each="event : ${events}" th:text="${event}"></li>
         </ul>
